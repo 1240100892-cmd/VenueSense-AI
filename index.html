@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VenueSense AI — Smart Event Hall Recommender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">VenueSense <span>AI</span></div>
+    <p class="tagline">Smart Location & Budget-Aware Event Hall Recommender</p>
+  </header>
+
+  <main class="container">
+    <!-- Input Form -->
+    <section class="search-card">
+      <h2>Find Your Ideal Event Venue</h2>
+      <form id="venueForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="location">Area / Location</label>
+            <select id="location">
+              <option value="All">All Areas (Sialkot)</option>
+              <option value="Defence Road">Defence Road</option>
+              <option value="Cantt">Cantt / Mall Road</option>
+              <option value="Paris Road">Paris Road</option>
+              <option value="Sambrial Road">Sambrial Road</option>
+              <option value="Wazirabad Road">Wazirabad Road</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="eventType">Event Type</label>
+            <select id="eventType">
+              <option value="Wedding">Shaadi / Barat</option>
+              <option value="Walima">Walima</option>
+              <option value="Birthday">Birthday Party</option>
+              <option value="Corporate">Corporate Event</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <input type="number" id="guests" value="300" min="50" max="1500" required>
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Total Budget (PKR)</label>
+            <input type="number" id="budget" value="600000" min="100000" step="25000" required>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="preference">AI Special Preference (Optional)</label>
+          <input type="text" id="preference" placeholder="e.g., outdoor marquee, large parking, best food, luxury AC...">
+        </div>
+
+        <button type="submit" class="btn-primary">Analyze & Recommend Best Venue</button>
+      </form>
+    </section>
+
+    <!-- AI Verdict Section -->
+    <section id="aiVerdict" class="ai-box hidden">
+      <div class="ai-header">
+        <span class="badge">AI Recommendation</span>
+        <h3 id="verdictTitle"></h3>
+      </div>
+      <p id="verdictText"></p>
+      <p id="budgetTip" class="tip-text"></p>
+    </section>
+
+    <!-- Comparison Bar -->
+    <section id="compareBar" class="compare-bar hidden">
+      <span id="compareCount">Select 2 venues to compare</span>
+      <button id="compareBtn" class="btn-secondary" disabled>Compare Selected</button>
+    </section>
+
+    <!-- Comparison Modal/Box -->
+    <section id="compareSection" class="compare-box hidden">
+      <div class="compare-header">
+        <h3>Side-by-Side AI Comparison</h3>
+        <button id="closeCompare" class="btn-close">Close</button>
+      </div>
+      <div id="compareTable"></div>
+    </section>
+
+    <!-- Results Grid -->
+    <section id="resultsSection" class="results-grid"></section>
+  </main>
+
+  <footer class="footer">
+    <p>VenueSense AI — Hackathon Prototype</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
